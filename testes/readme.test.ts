@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { gzipSync } from 'node:zlib';
+import { projetos } from '../conteudo.ts';
 import { PALETAS, TEMAS } from '../cena/luz.ts';
 import { PISTA } from '../cena/piloto.ts';
 import { TELAS } from '../cena/piso.ts';
+import { largura } from '../cena/texto.ts';
 
 const nomes = readdirSync('assets');
 const ler = (nome: string) => readFileSync(`assets/${nome}`, 'utf8');
@@ -36,6 +38,10 @@ test('quem pede menos movimento vê a cena parada', () => {
     const s = ler(nome);
     if (s.includes('@keyframes')) assert.match(s, /prefers-reduced-motion:reduce\)\{\*\{animation:none!important\}/, nome);
   }
+});
+
+test('cada fatia cobre a caixa inteira, mesmo quando o navegador arredonda a altura', () => {
+  for (const nome of nomes) assert.match(ler(nome), /^<svg[^>]* preserveAspectRatio="xMidYMid slice"/, nome);
 });
 
 test('o corte entre as fatias cai sempre em cima do rejunte', () => {
@@ -87,4 +93,46 @@ test('o README só aponta para imagens que existem, e toda imagem tem descriçã
   assert.equal(new Set(usadas).size, nomes.length);
   for (const u of usadas) assert.ok(existsSync(u), u);
   for (const [tag] of md.matchAll(/<img[^>]*>/g)) assert.match(tag, /alt="[^"]{4,}"/);
+});
+
+test('fixar um tema na conta do GitHub não troca a versão de celular pela de computador', () => {
+  type Fonte = { media: string; imagem: string };
+  type Modo = 'auto' | 'light' | 'dark';
+  /** o que o script da página de perfil faz com as regras de cada <picture> */
+  const github = (fontes: Fonte[], modo: Modo): Fonte[] =>
+    modo === 'auto' ? fontes : fontes.map((f) => {
+      const tema = /prefers-color-scheme: (light|dark)/.exec(f.media)?.[1];
+      return tema ? { ...f, media: tema === modo ? 'all' : 'not all' } : f;
+    });
+  const vale = (media: string, janela: number, sistema: string) =>
+    media.split(' and ').every((r) => {
+      const maximo = /^\(max-width: (\d+)px\)$/.exec(r);
+      const cor = /^\(prefers-color-scheme: ?(light|dark)\)$/.exec(r);
+      assert.ok(maximo || cor || r === 'all' || r === 'not all', `regra desconhecida: ${r}`);
+      return maximo ? janela <= Number(maximo[1]) : cor ? cor[1] === sistema : r === 'all';
+    });
+
+  const imagens = [...readFileSync('README.md', 'utf8').matchAll(/<picture([\s\S]*?)<\/picture/g)].map(([, dentro]) => ({
+    fontes: [...dentro!.matchAll(/media="([^"]+)" srcset="([^"]+)"/g)].map((m): Fonte => ({ media: m[1]!, imagem: m[2]! })),
+    resto: /<img src="([^"]+)"/.exec(dentro!)![1]!,
+  }));
+  assert.ok(imagens.length > 0);
+  for (const { fontes, resto } of imagens) {
+    for (const modo of ['auto', 'light', 'dark'] as const) for (const sistema of ['light', 'dark']) for (const janela of [360, 768, 1012, 1920]) {
+      const usada = github(fontes, modo).find((f) => vale(f.media, janela, sistema))?.imagem ?? resto;
+      const estreita = janela < 900;
+      const tema = estreita || modo === 'auto' ? sistema : modo;
+      assert.match(usada, new RegExp(`-${tema === 'dark' ? 'noite' : 'dia'}${estreita ? '-celular' : ''}\\.svg$`), `GitHub ${modo}, sistema ${sistema}, janela ${janela}`);
+    }
+  }
+});
+
+test('o texto dos projetos cabe ao lado do disquete', () => {
+  for (const p of projetos) {
+    for (const linha of p.texto) {
+      assert.ok(222 + largura(linha, 'texto', 16.5) <= TELAS.computador.largura / 2 - 14, `"${linha}" não cabe no computador`);
+      assert.ok(14 + largura(linha, 'texto', 15.6) <= TELAS.celular.largura / 2 - 6, `"${linha}" não cabe no celular`);
+    }
+    assert.ok(14 + largura(p.nome, 'titulo', 17.5) <= TELAS.celular.largura / 2 - 6, `"${p.nome}" não cabe no celular`);
+  }
 });

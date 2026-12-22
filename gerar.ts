@@ -58,12 +58,23 @@ for (const velho of readdirSync('assets')) if (!escritos.has(velho)) rmSync(`ass
 
 const limpo = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** as etiquetas se encostam de propósito: um espaço entre duas imagens abriria um vão na cena */
+/** até esta janela entra a versão de celular: no perfil a barra lateral toma parte da tela, e em 900 px sobram 530 para o README */
+const JANELA_ESTREITA = 900;
+
+/**
+ * Qual imagem entra em cada caso.
+ *
+ * Quando a pessoa fixa um tema na conta, o GitHub troca por inteiro toda regra que tenha "prefers-color-scheme: dark",
+ * e a parte da largura se perderia: o celular apareceria no computador. Sem o espaço depois dos dois-pontos ele não
+ * reconhece a regra, e o navegador lê igual. Por isso, na janela estreita, vale o tema do aparelho.
+ *
+ * As etiquetas se encostam de propósito: um espaço entre duas imagens abriria um vão na cena.
+ */
 function html(f: Fatia): string {
   const imagem = [
     '<picture',
-    `  ><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="${arquivo(f.nome, 'noite', 'celular')}"`,
-    `  ><source media="(max-width: 600px)" srcset="${arquivo(f.nome, 'dia', 'celular')}"`,
+    `  ><source media="(max-width: ${JANELA_ESTREITA}px) and (prefers-color-scheme:dark)" srcset="${arquivo(f.nome, 'noite', 'celular')}"`,
+    `  ><source media="(max-width: ${JANELA_ESTREITA}px)" srcset="${arquivo(f.nome, 'dia', 'celular')}"`,
     `  ><source media="(prefers-color-scheme: dark)" srcset="${arquivo(f.nome, 'noite', 'computador')}"`,
     `  ><img src="${arquivo(f.nome, 'dia', 'computador')}" width="${f.largura}" align="top" alt="${limpo(f.alt)}"`,
     '></picture',
@@ -109,7 +120,7 @@ ${lista([
     'O nome é um circuito fechado, sem cruzamento. A velocidade do carro sai da curvatura da pista: `v = √(aderência × raio)`.',
     'As setas do teclado afundam com os dados dessa mesma volta, e o ponto no monitor anda junto.',
     `O piso de ${pessoa.cidade} lê o calendário de contribuições uma vez por dia, com GitHub Actions.`,
-    'No tema escuro é noite no quarto. No claro entra sol pela janela. Quem pede menos movimento no sistema vê a cena parada.',
+    'No tema escuro é noite no quarto. No claro entra sol pela janela. No celular vale o tema do aparelho. Quem pede menos movimento no sistema vê a cena parada.',
     'Nenhuma dependência: `npm run gerar` usa só o Node.',
   ])}
 

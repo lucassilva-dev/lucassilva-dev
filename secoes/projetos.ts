@@ -52,7 +52,7 @@ export function gerarProjeto(projeto: Projeto, i: number, tema: Tema, tela: Tela
   const corpo = celular
     ? `<g transform="translate(${n(97.5 - 118 * 0.82)} ${n(76 - 110 * 0.82)}) scale(.82)">${peca}</g>` +
       clicavel(p, projeto.nome, 17.5, 14, 172) +
-      `<path fill="${p.noChao}" d="${projeto.texto.map((l, k) => texto(l, 'texto', 14.2, 14, 198 + k * 18)).join('')}${texto(projeto.feito, 'titulo', 13.5, 14, 239)}"/>`
+      `<path fill="${p.noChao}" d="${projeto.texto.map((l, k) => texto(l, 'texto', 15.6, 14, 198 + k * 19)).join('')}${texto(projeto.feito, 'titulo', 14.8, 14, 241)}"/>`
     : (coluna ? fio(p, descida(X_DO_FIO - L, altura), { atraso: -i }) : '') +
       peca +
       clicavel(p, projeto.nome, 21, 222, 84) +

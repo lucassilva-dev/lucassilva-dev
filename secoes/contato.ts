@@ -48,7 +48,7 @@ export function gerarContato(i: number, tema: Tema, tela: Tela): string {
   const nome = contato?.nome ?? 'Tema';
   const cena = pecas(p).filter((q) => q.ate > x0 && q.de < x0 + LARGURA).map((q) => q.d).join('');
   const k = celular ? CONTATO_NO_CELULAR : 1;
-  const corpo = celular ? 14 : 20;
+  const corpo = celular ? 14.6 : 20;
   const y = celular ? 122 : 176;
   return svg({
     largura: L,
