@@ -48,7 +48,7 @@
   ><source media="(max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/contagem-noite-celular.svg"
   ><source media="(max-width: 900px)" srcset="assets/contagem-dia-celular.svg"
   ><source media="(prefers-color-scheme: dark)" srcset="assets/contagem-noite.svg"
-  ><img src="assets/contagem-dia.svg" width="100%" align="top" alt="Contagem: é a cidade onde eu moro e é o que esse piso faz. 1.139 contribuições em 12 meses, uma pastilha por dia."
+  ><img src="assets/contagem-dia.svg" width="100%" align="top" alt="Contagem: é a cidade onde eu moro e é o que esse piso faz. 1.144 contribuições em 12 meses, uma pastilha por dia."
 ></picture
 ><picture
   ><source media="(max-width: 900px) and (prefers-color-scheme:dark)" srcset="assets/stack-noite-celular.svg"
