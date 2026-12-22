@@ -95,7 +95,7 @@ writeFileSync(
 <details>
 <summary>Versão em texto</summary>
 
-**${pessoa.nome}**, ${pessoa.cargo} na ${pessoa.empresa}. Dev full-stack em ${pessoa.cidade}, Minas Gerais, formado em Sistemas de Informação pela Una.
+**${pessoa.nome}**, ${pessoa.cargo} na ${pessoa.empresa}. De ${pessoa.cidade}, Minas Gerais, formado em Sistemas de Informação pela Una.
 
 **Projetos**
 

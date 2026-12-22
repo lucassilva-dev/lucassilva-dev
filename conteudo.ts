@@ -6,7 +6,7 @@
 export const pessoa = {
   usuario: 'lucassilva-dev',
   nome: 'Lucas Silva',
-  cargo: 'Analista de Desenvolvimento II',
+  cargo: 'Desenvolvedor Full Stack Pleno',
   empresa: 'TOTVS',
   cidade: 'Contagem',
 };

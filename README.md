@@ -101,7 +101,7 @@
 <details>
 <summary>Versão em texto</summary>
 
-**Lucas Silva**, Analista de Desenvolvimento II na TOTVS. Dev full-stack em Contagem, Minas Gerais, formado em Sistemas de Informação pela Una.
+**Lucas Silva**, Desenvolvedor Full Stack Pleno na TOTVS. De Contagem, Minas Gerais, formado em Sistemas de Informação pela Una.
 
 **Projetos**
 
