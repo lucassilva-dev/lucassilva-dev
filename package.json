@@ -1,0 +1,12 @@
+{
+  "name": "lucassilva-dev",
+  "private": true,
+  "type": "module",
+  "description": "README em 3D sem JavaScript no navegador: uma cena TypeScript compilada para SVG.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "gerar": "node gerar.ts",
+    "atualizar": "node dados/contribuicoes.ts && node gerar.ts",
+    "testar": "node --test testes/*.test.ts"
+  }
+}
